@@ -20,7 +20,7 @@ What we look for:
 
 1. Press **Use this template**, then **Create a new repository**. Pick your own account and choose **Public**.
 2. In your new repo, press **Code**, then **Codespaces**, then **Create codespace**.
-3. Write your code in `tracker.py`. Start with a short plan in the comments at the top.
+3. Write your code in `tracker.py`. Start with a short plan in the comments at the top. Put any `input()` or menu under `if __name__ == "__main__":` so the checker can run.
 4. Run `python check.py` any time. It tells you which levels work.
 5. Commit and push each time you finish a piece, at least once per level.
 6. When you're done, go to the Coding assessment page on Homeroom, paste your repo link, record your video and take the quiz.
@@ -51,6 +51,7 @@ Return how many different days have a check in for that resolution.
 
 Return (longest, current): the longest run of days in a row with a check in, and the run still going today.
 
+- Check ins may not be in date order.
 - Today isn't over yet. If there's no check in today, the current streak is the one that was going yesterday.
 - A resolution with no check ins is (0, 0).
 
@@ -63,7 +64,8 @@ Return (longest, current): the longest run of days in a row with a check in, and
 Return (longest, current) like Level 2, but with one freeze per calendar month.
 
 - Start counting at the resolution's first check in.
-- The first missed day in a month uses that month's freeze. It doesn't break the streak, but it doesn't add a day to it either.
+- The first missed day in a month uses that month's freeze, even if no streak is going. It doesn't break the streak, but it doesn't add a day to it either.
+- A freeze yesterday keeps the current streak going.
 - Any other missed day in the same month breaks the streak.
 - Today isn't over, so it never counts as a missed day.
 
@@ -89,14 +91,14 @@ For a goal like "3 days a week", return (longest, current) counted in weeks that
 
 People type check ins by hand, so the real log is messy. clean_log returns (checkins, bad_lines). report uses it, with your other levels, to return one row per resolution.
 
-- A good line is a date, a comma and a resolution. Dates look like 2027-01-13 or 1/13/2027; save them as 2027-01-13. Ignore extra spaces and capital letters.
-- "undo, read" removes the last read check in that came before it.
-- Bad lines: a date that doesn't exist, a date after today, a resolution that isn't in goals, an undo with nothing to undo, and anything else you can't read, including a blank line.
+- A good line is a date, a comma and a resolution. Dates look like 2027-01-13 or 1/13/2027; save them as 2027-01-13. Ignore extra spaces and capital letters. Keep repeat check ins.
+- "undo, read" removes one check in: the read line typed most recently before it, even if its date is earlier than the others.
+- Bad lines: a date that doesn't exist, a date after today, a resolution that isn't in goals, an undo with nothing to undo, and any line in another format, like a blank line, an extra comma or a two digit year.
 - bad_lines is a list of line numbers, starting at 1. A bad line never stops the program.
 - Each report row is (resolution, days, longest, current, unit). Daily goals use Level 3 and "days"; weekly goals use Level 4 and "weeks".
 - Sort the report by most days done, then by name.
 
-**Check yourself:** RAW_LOG has 8 good check ins, and the bad lines are 6, 9, 10, 12, 13 and 15. The first report row is ("read", 4, 3, 1, "days").
+**Check yourself:** RAW_LOG has 8 check ins left after the undo, and the bad lines are 6, 9, 10, 12, 13 and 15. The first report row is ("read", 4, 3, 1, "days").
 
 ## What each level shows
 
